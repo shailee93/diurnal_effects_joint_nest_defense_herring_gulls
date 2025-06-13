@@ -1,1 +1,1 @@
-# diural_effects_joint_nest_defense_herring_gulls
+# Data and analysis scripts for the manuscript "Investigating diurnal effects and joint nest defense behavior in Herring Gulls"
