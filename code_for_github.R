@@ -32,7 +32,7 @@ performance::check_model(Latency_time_lmer,check=c("normality", "qq"))
 ### Score ############
 
 Score_mate_lmer <- lmer(Score ~ MatePresent + (1|Date), data=data)
-anova(Score_mate_lmer, type=2)
+summary(Score_mate_lmer)
 
 car::vif(Score_mate_lmer)
 performance::check_homogeneity(Score_mate_lmer, method="auto")
@@ -41,7 +41,7 @@ performance::check_model(Score_mate_lmer,check=c("normality", "qq"))
 ### Latency to calm ############
 
 Latency_mate_lmer <- lmer(Latency ~ MatePresent + (1|Date), data=data)
-anova(Latency_mate_lmer, type=2)
+summary(Latency_mate_lmer)
 
 car::vif(Latency_mate_lmer)
 performance::check_homogeneity(Latency_mate_lmer, method="auto")
