@@ -1,4 +1,4 @@
-"","TimeOfDay","TrialNumRandom","NestID_Let","Date","Time","Score","Latency","MatePresent","OffNest","Threat_simulator","Recorder"
+"","TimeOfDay","TrialNumRandom","NestID_Let","Date","Time","Score","Latency","MatePresent","OffNest","Intruder","Recorder"
 "1","Early Morning",1,"A",2024-06-04,"0550",8,11,"Y","Y","A","A"
 "2","Late Morning",2,"A",2024-06-04,"1014",8,15,"Y","N","B","A"
 "3","Afternoon",3,"A",2024-06-05,"1400",8,32,"Y","Y","C","B"
