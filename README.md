@@ -21,5 +21,5 @@ Script for all analyses, done in R version 4.2.2
 - Latency: Latency to calm in seconds (maximum set at 300 s)
 - MatePresent: Y (Yes) or N (No)
 - OffNest: Y (Yes) or N (No)
-- Recorder: ID of threat simulator (anonymized)
+- Intruder: ID of threat simulator (anonymized)
 - Threat_simulator: ID of threat simulator (anonymized)
