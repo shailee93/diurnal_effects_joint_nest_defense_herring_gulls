@@ -12,8 +12,8 @@ Script for all analyses, done in R version 4.2.2
 
 ### data_for_github.csv
 
-A. TimeOfDay: Four different times of day during which nest defense intensity was tested: “Early Morning” (0530-0600), “Late Morning” (1000-1030), “Afternoon” (1400-1430), and “Evening” (1900-1930)
-B. TrialNumRandom: Randomly assigned number between 1-4 to determine order of trials for each nest
+- A. TimeOfDay: Four different times of day during which nest defense intensity was tested: “Early Morning” (0530-0600), “Late Morning” (1000-1030), “Afternoon” (1400-1430), and “Evening” (1900-1930)
+- B. TrialNumRandom: Randomly assigned number between 1-4 to determine order of trials for each nest
 C. NestID_Let: Nest ID assigned as unique letters
 D. Date: Date of trial
 E. Time: Time of trial
