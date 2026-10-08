@@ -4,6 +4,9 @@ library(lme4)
 library(lmerTest)
 library(performance)
 library(ggpubr)
+library(car)
+library(MASS)
+library(brant)
 
 data <- read_csv("./data_for_github.csv")
 
@@ -11,49 +14,65 @@ data <- read_csv("./data_for_github.csv")
 
 ### Score ############
 
-Score_time_lmer <- lmer(Score ~ TimeOfDay + (1|NestID_Let) + (1|Date), data=data)
-anova(Score_time_lmer, type=2)
+data$Score <- ordered(data$Score,
+                                  levels = c("0", "1", "2","3","4","5","6","7","8"))
 
-car::vif(Score_time_lmer)
-performance::check_homogeneity(Score_time_lmer, method="auto")
-performance::check_model(Score_time_lmer,check=c("normality", "qq"))
+data <- data %>% droplevels()
+
+Score_TOD_MP_clmm <- clmm(Score ~ TimeOfDay + MatePresent + (1|Date) + (1|NestID_Let), data=data)
+
+summary(Score_TOD_MP_clmm)
+Anova(Score_TOD_MP_clmm)
+confint(Score_TOD_MP_clmm)
+
+## run linear model for VIF check
+Score_TOD_MP_lmer <- lmer(as.numeric(Score) ~ TimeOfDay + MatePresent + (1|Date) + (1|NestID_Let), data=data)
+car::vif(Score_TOD_MP_lmer)
+
+## check ordinal model assumptions
+## count number of observations for each Score
+
+data %>% group_by(Score) %>% count()
+
+## Test ordinal model assumptions -- can only use data with Score > 3 because only 1 observation with score 2 and 3
+
+data_Score_greater_3 <- data %>% filter(., Score > 3) %>% droplevels()
+
+## can't include random effects in this model
+Score_TOD_MP_clmm_check <- MASS::polr(Score ~ TimeOfDay + MatePresent, data=data_Score_greater_3)
+
+brant::brant(Score_TOD_MP_clmm_check)
+
 
 ### Latency to calm ############
 
-Latency_time_lmer <- lmer(Latency ~ TimeOfDay  + (1|NestID_Let) + (1|Date), data=data)
+Latency_TOD_MP_lmer <- lmer(Latency ~ TimeOfDay + MatePresent+ (1|NestID_Let) + (1|Date), data=data)
 anova(Latency_time_lmer, type=2)
 
-car::vif(Latency_time_lmer)
-performance::check_homogeneity(Latency_time_lmer, method="auto")
-performance::check_model(Latency_time_lmer,check=c("normality", "qq"))
+summary(Latency_TOD_MP_lmer)
+confint(Latency_TOD_MP_lmer)
 
-## Mate presence ====================
+Anova(Latency_TOD_MP_lmer, test.statistic="F")
 
-### Score ############
+car::vif(Latency_TOD_MP_lmer)
 
-Score_mate_lmer <- lmer(Score ~ MatePresent + (1|Date), data=data)
-summary(Score_mate_lmer)
-
-car::vif(Score_mate_lmer)
-performance::check_homogeneity(Score_mate_lmer, method="auto")
-performance::check_model(Score_mate_lmer,check=c("normality", "qq"))
-
-### Latency to calm ############
-
-Latency_mate_lmer <- lmer(Latency ~ MatePresent + (1|Date), data=data)
-summary(Latency_mate_lmer)
-
-car::vif(Latency_mate_lmer)
-performance::check_homogeneity(Latency_mate_lmer, method="auto")
-performance::check_model(Latency_mate_lmer,check=c("normality", "qq"))
+Latency_check_plot <- performance::check_model(Latency_TOD_MP_lmer, panel=TRUE, check=c("qq","pp_check", "vif"))
+Latency_check_plot
 
 ### Off nest ########
 
-chisq.test(data$OffNest, data$MatePresent)
+data$OffNest <- case_when(
+  data$OffNest == "Y" ~ 1,
+  data$OffNest == "N" ~ 0,
+  TRUE ~ NA_real_
+)
 
+m_off_nest <- glmer(OffNest ~ MatePresent + (1|NestID_Let) + (1|Date)
+                    , data=data, family="binomial")
 
+summary(m_off_nest)
+confint(m_off_nest, method = "Wald")
 
+### MatePresent ~ NestID ########
 
-
-
-
+chisq.test(data$NestID_Let, cleaned_data_new$MatePresent)
